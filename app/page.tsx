@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import Logo from "@/components/Logo";
+import Stairs from "@/components/Stairs";
 import { buttonClasses } from "@/components/buttonStyles";
 import { getToken } from "@/lib/session";
 
@@ -30,7 +31,9 @@ export default async function Home() {
                         </Link>
                     </div>
                 </div>
+                <Stairs />
             </div>
+
         </main>
     );
 }
