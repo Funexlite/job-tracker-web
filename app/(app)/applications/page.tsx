@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import ApplicationList from "@/components/ApplicationList";
 import EmptyState from "@/components/EmptyState";
+import Pagination from "@/components/Pagination";
+import PipelineStrip from "@/components/PipelineStrip";
 import { PlusIcon, SearchIcon } from "@/components/Icons";
 import { buttonClasses } from "@/components/buttonStyles";
 import { api } from "@/lib/api";
