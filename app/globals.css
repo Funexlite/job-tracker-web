@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Fonts come from next/font (see layout.tsx). "inline" makes the utilities use those variables directly. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-familjen), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Design tokens. Each one becomes classes: --color-forest -> bg-forest, text-forest, border-forest... */
+@theme {
+  --color-paper: #eef2ee;
+  --color-surface: #ffffff;
+  --color-ink: #0e1b17;
+  --color-muted: #4b5c55;
+  --color-line: #d5ded8;
+  --color-line-strong: #b9c6bf;
+
+  --color-forest: #12342b;
+  --color-forest-hover: #1b4a3d;
+  --color-lime: #c8f169;
+
+  --color-danger: #b42318;
+  --color-danger-hover: #912018;
+
+  /* One colour per pipeline stage. Each is always paired with a label and a shape, never colour alone. */
+  --color-applied: #34509a;
+  --color-applied-tint: #e3e9f6;
+  --color-interview: #8a4f00;
+  --color-interview-tint: #fbebcb;
+  --color-offer: #14683f;
+  --color-offer-tint: #d4f0de;
+  --color-rejected: #8a3b3b;
+  --color-rejected-tint: #f3dcdc;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
