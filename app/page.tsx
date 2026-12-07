@@ -14,7 +14,7 @@ export default async function Home() {
             <div className="mx-auto grid min-h-screen max-w-6xl gap-12 px-6 py-8 md:grid-cols-2 md:items-center">
                 <div className="md:py-16">
                     <p className="mb-16 flex items-center gap-3 font-display text-2xl font-semibold">
-                        <Logo /> Foothold
+                        <Logo /> HireFlow
                     </p>
                     <h1 className="font-display text-5xl leading-[1.02] font-semibold tracking-tight sm:text-6xl">
                         Keep your job search moving.
