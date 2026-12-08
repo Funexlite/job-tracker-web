@@ -51,3 +51,33 @@ export function TextField(
         </Shell>
     )
 }
+
+export function SelectField({
+    label, name, error, hint, children, ...props
+}: Common & Omit<ComponentPropsWithoutRef<"select">, "name" | "id">) {
+    return (
+        <Shell label={label} name={name} error={error} hint={hint}>
+            <select
+                id={name} name={name} className={control}
+                aria-invalid={error ? true : undefined} aria-describedby={describedBy(name, error, hint)}
+                {...props}
+            >
+                {children}
+            </select>
+        </Shell>
+    );
+}
+
+export function TextareaField({
+    label, name, error, hint, ...props
+}: Common & Omit<ComponentPropsWithoutRef<"textarea">, "name" | "id">) {
+    return (
+        <Shell label={label} name={name} error={error} hint={hint}>
+            <textarea
+                id={name} name={name} className={control}
+                aria-invalid={error ? true : undefined} aria-describedby={describedBy(name, error, hint)}
+                {...props}
+            />
+        </Shell>
+    );
+}
