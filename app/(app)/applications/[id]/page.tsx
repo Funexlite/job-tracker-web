@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { deleteApplication } from "@/actions/applications";
 import HistoryTimeline from "@/components/HistoryTimeline";
 import { ArrowLeftIcon, ExternalIcon, PencilIcon } from "@/components/Icons";
+import DeleteDialog from "@/components/DeleteDialog";
 import { StatusBadge } from "@/components/StatusBadge";
 import StatusChanger from "@/components/StatusChanger";
 import { buttonClasses } from "@/components/buttonStyles";
@@ -39,6 +40,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
                         <Link href={`/applications/${app.id}/edit`} className={buttonClasses("secondary")}>
                             <PencilIcon className="size-4" /> Edit
                         </Link>
+                        <DeleteDialog company={app.company} action={deleteApplication.bind(null, app.id)} />
                     </div>
                 </header>
 
@@ -78,6 +80,42 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
                                     <dd className="mt-1">{formatDateTime(app.updatedAt)}</dd>
                                 </div>
                             </dl>
+                        </section>
+
+                        <section className="rounded-2xl border border-line bg-surface p-6" aria-labelledby="notes-title">
+                            <h2 id="notes-title" className="font-display text-xl font-semibold">
+                                Notes
+                            </h2>
+                            {app.notes ? (
+                                <p className="mt-3 whitespace-pre-wrap wrap-anywhere">{app.notes}</p>
+                            ) : (
+                                <p className="mt-3 text-muted">
+                                    No notes yet.{" "}
+                                    <Link href={`/applications/${app.id}/edit`} className="text-forest underline underline-offset-4">
+                                        Add some
+                                    </Link>
+                                    .
+                                </p>
+                            )}
+                        </section>
+                    </div>
+
+                    <div className="grid content-start gap-6">
+                        <section className="rounded-2xl border border-line bg-surface p-6" aria-labelledby="status-title">
+                            <h2 id="status-title" className="font-display text-xl font-semibold">
+                                Status
+                            </h2>
+                            <div className="mt-3 mb-5">
+                                <StatusBadge status={app.status} />
+                            </div>
+                            <StatusChanger id={app.id} current={app.status} />
+                        </section>
+
+                        <section className="rounded-2xl border border-line bg-surface p-6" aria-labelledby="history-title">
+                            <h2 id="history-title" className="mb-4 font-display text-xl font-semibold">
+                                History
+                            </h2>
+                            <HistoryTimeline entries={history} />
                         </section>
                     </div>
                 </div>
