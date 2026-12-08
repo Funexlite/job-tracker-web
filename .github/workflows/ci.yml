@@ -27,7 +27,7 @@ jobs:
     env:
       NODE_ENV: test
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/job_tracker_test
-      JWT_SECRET: 0af2783145dab9f2515c4cd56712ae62aa06dad8837478fcf319ddc84788ffd6136d01e09741458173aa0025aec1c461
+      JWT_SECRET: ci_only_secret_that_is_at_least_32_characters_long
       JWT_EXPIRES_IN: 1h
 
     steps:
