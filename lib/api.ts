@@ -40,8 +40,12 @@ async function request<T>(path: string, init: RequestInit = {}, authenticated = 
 
     let res: Response;
     try {
-        res = await fetch(`${baseURL}${path}`, { ...init, headers, cache: "no-store" });
-    } catch {
+        // A free-tier API that has been idle can take 30+ seconds to wake up
+        res = await fetch(`${baseURL}${path}`, { ...init, headers, cache: "no-store", signal: AbortSignal.timeout(25_000) });
+    } catch (error) {
+        if (error instanceof Error && error.name === "TimeoutError") {
+            throw new ApiError(504, "The server is waking up. Please try again in a few seconds.");
+        }
         throw new ApiError(503, "Can't reach the server. Please try again in a moment.");
     }
 
