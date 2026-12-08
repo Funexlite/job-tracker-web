@@ -37,7 +37,7 @@ export default function ApplicationForm({
                 </p>
             )}
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid items-start gap-5 sm:grid-cols-2">
                 <TextField label="Company" name="company" defaultValue={value("company")} error={error("company")} maxLength={120} />
                 <TextField label="Role" name="role" defaultValue={value("role")} error={error("role")} maxLength={120} />
             </div>
@@ -47,7 +47,7 @@ export default function ApplicationForm({
                 defaultValue={value("link")} error={error("link")}
             />
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid items-start gap-5 sm:grid-cols-2">
                 <SelectField label="Status" name="status" defaultValue={value("status") || "applied"} error={error("status")}>
                     {STATUSES.map((s) => (
                         <option key={s} value={s}>

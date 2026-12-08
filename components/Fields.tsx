@@ -14,7 +14,7 @@ type Common = {
 
 function Shell({ label, name, error, hint, children }: Common & { children: ReactNode }) {
     return (
-        <div className="grid gap-1.5">
+        <div className="grid content-start gap-1.5">
             <label htmlFor={name} className="text-sm font-medium">
                 {label}
             </label>
