@@ -47,6 +47,18 @@ The dev server runs on http://localhost:3001, so it doesn't clash with the API o
 - **Server Components fetch data and render it.** Client Components are only used where something is interactive: the forms, the delete dialog and the active nav link.
 - **Forms use Server Actions** with `useActionState`, so errors from the API appear next to the right field and the typed values survive a failed submit.
  
+## Deployment
+ 
+- **Front end:** Vercel, connected to this repo
+- **API:** [job-tracker-api](https://github.com/Funexlite/job-tracker-api), running as a Docker service, with a hosted PostgreSQL database
+ 
+On Vercel, I set `API_URL` to the API's address. To show a "Try the demo" button on the login page, I also set `DEMO_EMAIL` and `DEMO_PASSWORD` to the demo account's details. Both are server-side variables, so the browser never sees them.
+ 
+The free API tier sleeps when idle, so the first request after a quiet period can take 30 seconds or more. The app gives up after 25 seconds with a "server is waking up" message, and a retry then works.
+ 
+GitHub Actions runs the linter and a production build on every push.
+
+
 ## What I learned
  
 - I learnt server Components, server Actions and when to use client components
